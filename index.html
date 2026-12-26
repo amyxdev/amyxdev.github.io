@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amyx.dev | نرم‌افزارهای هوشمند کسب‌وکار، اقامتگاه و حسابداری</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- نوار بالای جمع‌وجور + منوی همبرگری موبایل -->
+  <header class="navbar">
+    <div class="nav-top">
+      <a href="index.html" class="brand-link">
+        <img src="logo.png" alt="Amyx.dev" class="brand-logo">
+        <span class="brand-divider"></span>
+        <span class="brand-tagline">نرم‌افزارهای کاربردی ویندوز و اندروید</span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-item active">صفحه اصلی</a>
+        <a href="#products" class="nav-item">همه محصولات</a>
+        <a href="https://amyxdev.github.io/privacy/" class="nav-item">حریم خصوصی</a>
+        <a href="#footer-contact" class="nav-item">ارتباط با ما</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" type="button" aria-label="تغییر تم">
+          <span id="themeIcon">☀️</span>
+        </button>
+        <a href="https://t.me/Amyxdev" target="_blank" rel="noopener noreferrer" class="nav-tg-btn">
+          <span>✈️</span>
+          <span>کانال تلگرام</span>
+        </a>
+        <button class="hamburger-btn" id="hamburgerBtn" onclick="toggleMobileMenu()" type="button" aria-label="منو">☰</button>
+      </div>
+    </div>
+
+    <!-- ردیف دوم کپسولی (فقط دسکتاپ) -->
+    <div class="nav-subbar">
+      <div class="nav-subbar-inner">
+        <a href="business.html" class="sub-pill">📊 مدیریت کسب‌وکار Business</a>
+        <a href="hotel.html" class="sub-pill">🏨 مدیریت هتل و اقامتگاه</a>
+        <a href="mytankhah.html" class="sub-pill">💼 مدیریت تنخواه</a>
+        <button type="button" class="sub-pill" onclick="openCalcModal()">🧮 ماشین‌حساب ویندوز</button>
+        <a href="https://t.me/Amyx_Admin" target="_blank" rel="noopener noreferrer" class="sub-pill">👤 پشتیبانی مستقیم</a>
+      </div>
+    </div>
+
+    <!-- منوی کشویی موبایل -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-group">
+        <div class="mobile-drawer-title">نرم‌افزارها و خدمات</div>
+        <a href="business.html" class="mobile-drawer-link" onclick="closeMobileMenu()"><span>📊 مدیریت کسب‌وکار Business</span><span>←</span></a>
+        <a href="hotel.html" class="mobile-drawer-link" onclick="closeMobileMenu()"><span>🏨 مدیریت هتل و اقامتگاه</span><span>←</span></a>
+        <a href="mytankhah.html" class="mobile-drawer-link" onclick="closeMobileMenu()"><span>💼 مدیریت تنخواه (رایگان)</span><span>←</span></a>
+        <button type="button" class="mobile-drawer-link" onclick="openCalcModal()"><span>🧮 ماشین‌حساب ویندوز (رایگان)</span><span>←</span></button>
+
+        <div class="mobile-drawer-title">دسترسی سریع</div>
+        <a href="index.html" class="mobile-drawer-link" onclick="closeMobileMenu()"><span>🏠 صفحه اصلی</span><span>←</span></a>
+        <a href="#products" class="mobile-drawer-link" onclick="closeMobileMenu()"><span>📦 مشاهده محصولات</span><span>←</span></a>
+        <a href="https://amyxdev.github.io/privacy/" class="mobile-drawer-link" onclick="closeMobileMenu()"><span>🛡️ سیاست حریم خصوصی</span><span>←</span></a>
+        <a href="https://t.me/Amyx_Admin" target="_blank" rel="noopener noreferrer" class="mobile-drawer-link" onclick="closeMobileMenu()"><span>👤 پشتیبانی مستقیم (@Amyx_Admin)</span><span>←</span></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- بخش معرفی اصلی (Hero) با ۶ آیکون شیشه‌ای نورانی -->
+  <section class="hero">
+    <div class="hero-stage">
+
+      <!-- ۳ آیکون سمت راست -->
+      <div class="float-card float-r1" title="مدیریت کسب‌وکار">
+        <svg viewBox="0 0 24 24" fill="none">
+          <defs>
+            <linearGradient id="gBlue" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#60a5fa"/>
+              <stop offset="100%" stop-color="#06b6d4"/>
+            </linearGradient>
+          </defs>
+          <rect x="3" y="12" width="4" height="9" rx="1.5" fill="url(#gBlue)"/>
+          <rect x="10" y="7" width="4" height="14" rx="1.5" fill="url(#gBlue)"/>
+          <rect x="17" y="3" width="4" height="18" rx="1.5" fill="url(#gBlue)"/>
+        </svg>
+      </div>
+
+      <div class="float-card float-r2" title="مدیریت هتل و اقامتگاه">
+        <svg viewBox="0 0 24 24" fill="none">
+          <defs>
+            <linearGradient id="gPurple" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#c084fc"/>
+              <stop offset="100%" stop-color="#7c3aed"/>
+            </linearGradient>
+          </defs>
+          <path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16H4Z" stroke="url(#gPurple)" stroke-width="2" fill="rgba(168,85,247,0.16)"/>
+          <path d="M9 21v-4h6v4M8 7h2m4 0h2M8 11h2m4 0h2" stroke="url(#gPurple)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="float-card float-r3" title="فاکتور و گزارش PDF / Excel">
+        <svg viewBox="0 0 24 24" fill="none">
+          <defs>
+            <linearGradient id="gGreen" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#34d399"/>
+              <stop offset="100%" stop-color="#059669"/>
+            </linearGradient>
+          </defs>
+          <path d="M6 3h9l5 5v13a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="url(#gGreen)" stroke-width="2" fill="rgba(16,185,129,0.15)"/>
+          <path d="M9 13l2 2 4-4" stroke="url(#gGreen)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- ۳ آیکون سمت چپ -->
+      <div class="float-card float-l1" title="مدیریت تنخواه">
+        <svg viewBox="0 0 24 24" fill="none">
+          <defs>
+            <linearGradient id="gAmber" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fcd34d"/>
+              <stop offset="100%" stop-color="#f59e0b"/>
+            </linearGradient>
+          </defs>
+          <rect x="3" y="6" width="18" height="13" rx="3" stroke="url(#gAmber)" stroke-width="2" fill="rgba(245,158,11,0.15)"/>
+          <path d="M16 12.5h5v3h-5a1.5 1.5 0 0 1 0-3Z" fill="url(#gAmber)"/>
+          <path d="M6 6V5a2 2 0 0 1 2-2h9" stroke="url(#gAmber)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="float-card float-l2" title="ماشین‌حساب هوشمند">
+        <svg viewBox="0 0 24 24" fill="none">
+          <defs>
+            <linearGradient id="gCyan" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#3b82f6"/>
+            </linearGradient>
+          </defs>
+          <rect x="4" y="2" width="16" height="20" rx="3" stroke="url(#gCyan)" stroke-width="2" fill="rgba(56,189,248,0.15)"/>
+          <rect x="7" y="5" width="10" height="4" rx="1" fill="url(#gCyan)"/>
+          <circle cx="8" cy="13" r="1.2" fill="url(#gCyan)"/>
+          <circle cx="12" cy="13" r="1.2" fill="url(#gCyan)"/>
+          <circle cx="16" cy="13" r="1.2" fill="url(#gCyan)"/>
+          <circle cx="8" cy="17" r="1.2" fill="url(#gCyan)"/>
+          <circle cx="12" cy="17" r="1.2" fill="url(#gCyan)"/>
+          <circle cx="16" cy="17" r="1.2" fill="url(#gCyan)"/>
+        </svg>
+      </div>
+
+      <div class="float-card float-l3" title="امنیت ۱۰۰٪ آفلاین">
+        <svg viewBox="0 0 24 24" fill="none">
+          <defs>
+            <linearGradient id="gTeal" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2dd4bf"/>
+              <stop offset="100%" stop-color="#0d9488"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 2l7 3.5v5.5c0 5-3.2 9.2-7 11-3.8-1.8-7-6-7-11V5.5L12 2Z" stroke="url(#gTeal)" stroke-width="2" fill="rgba(20,184,166,0.16)"/>
+          <path d="M9.5 12.2l1.8 1.8 3.5-3.8" stroke="url(#gTeal)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- متن وسط Hero -->
+      <div class="hero-inner">
+        <div class="hero-pill">
+          <span class="hero-pill-dot"></span>
+          <span>نرم‌افزارهای سریع، فارسی و کاملاً آفلاین • ویژه عموم مردم و تمام کسب‌وکارها</span>
+        </div>
+
+        <h1>
+          همه ابزارهای هوشمند<br>
+          <span class="highlight">برای مدیریت حرفه‌ای کسب‌وکار و حساب‌های شما</span>
+        </h1>
+
+        <p>
+          از فروشگاه‌های حضوری و فروش آنلاین تا مدیریت اقامتگاه‌ها، کنترل تنخواه و محاسبات دقیق روزانه؛
+          هر کسب‌وکاری دارید، نرم‌افزارهای <strong>Amyx.dev</strong> تمام نیاز شما را ساده، مطمئن و بدون نیاز به اینترنت پوشش می‌دهند.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#products" class="btn-glow">مشاهده نرم‌افزارها ↓</a>
+          <a href="https://t.me/Amyxdev" target="_blank" rel="noopener noreferrer" class="btn-glass">✈️ کانال تلگرام Amyx.dev</a>
+          <a href="https://t.me/Amyx_Admin" target="_blank" rel="noopener noreferrer" class="btn-glass">👤 گفتگو با ادمین</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- بخش محصولات -->
+  <main class="container">
+    <section id="products">
+      <div class="section-header">
+        <h2>محصولات رسمی Amyx.dev</h2>
+        <p>برای دیدن تمام امکانات و تصاویر هر نرم‌افزار روی «مشخصات کامل» کلیک کنید</p>
+      </div>
+
+      <div class="products-grid">
+
+        <!-- ۱. مدیریت کسب‌وکار Business -->
+        <article class="product-card">
+          <div class="card-media" onclick="openLightbox('business-1.png')">
+            <img src="business-1.png" alt="نرم‌افزار مدیریت کسب‌وکار Business">
+            <div class="card-badges">
+              <span class="pill-badge pill-blue">نسخه ویندوز</span>
+              <span class="pill-badge pill-amber">جامع و همه‌کاره</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">مدیریت کسب‌وکار (Business)</h3>
+            <div class="card-subtitle">Business | Smart Business Management</div>
+            <p class="card-desc">
+              دستیار همه‌فن‌حریف برای مدیریت فروش حضوری، ارسال‌های پستی/آنلاین، خدمات و امور مالی همه کسب‌وکارها.
+            </p>
+            <ul class="card-checks">
+              <li><span class="chk">✔</span><span>فاکتور کالا و خدمات با چاپ A4، A5 و رول 80mm</span></li>
+              <li><span class="chk">✔</span><span>انبارداری بارکدی، مدیریت چک صیادی و پنل پیامک</span></li>
+              <li><span class="chk">✔</span><span>۱۴ گزارش مالی جامع، خروجی Excel/PDF و بکاپ خودکار</span></li>
+            </ul>
+            <div class="card-actions">
+              <a href="business.html" class="btn-card-secondary">مشخصات کامل ←</a>
+              <a href="https://t.me/Amyxdev" target="_blank" rel="noopener noreferrer" class="btn-card-primary">سفارش محصول</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ۲. مدیریت هتل و اقامتگاه -->
+        <article class="product-card">
+          <div class="card-media" onclick="openLightbox('hotel-1.png')">
+            <img src="hotel-1.png" alt="نرم‌افزار مدیریت هتل و اقامتگاه">
+            <div class="card-badges">
+              <span class="pill-badge pill-blue">نسخه ویندوز</span>
+              <span class="pill-badge pill-amber">مدیریت اقامتگاه</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">مدیریت هتل و اقامتگاه</h3>
+            <div class="card-subtitle">Smart Hotel &amp; Residence Management</div>
+            <p class="card-desc">
+              پوشش کامل نیازهای هتل‌ها، مهمانسراها و اقامتگاه‌ها از پذیرش حضوری و رزرواسیون تا امور مالی و CRM.
+            </p>
+            <ul class="card-checks">
+              <li><span class="chk">✔</span><span>نقشه زنده رنگی طبقات و تبدیل رزرو به پذیرش با ۱ کلیک</span></li>
+              <li><span class="chk">✔</span><span>ثبت همراهان (اماکن)، مینی‌بار و پرونده کامل مسافر</span></li>
+              <li><span class="chk">✔</span><span>پیامک هوشمند CRM، خزانه‌داری چندارزی و ۱۳ گزارش</span></li>
+            </ul>
+            <div class="card-actions">
+              <a href="hotel.html" class="btn-card-secondary">مشخصات کامل ←</a>
+              <a href="https://t.me/Amyxdev" target="_blank" rel="noopener noreferrer" class="btn-card-primary">سفارش محصول</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ۳. مدیریت تنخواه -->
+        <article class="product-card">
+          <div class="card-media" onclick="openLightbox('mytankhah-1.png')">
+            <img src="mytankhah-1.png" alt="نرم‌افزار مدیریت تنخواه">
+            <div class="card-badges">
+              <span class="pill-badge pill-blue">اندروید و ویندوز</span>
+              <span class="pill-badge pill-green">رایگان</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">مدیریت تنخواه (MyTankhah)</h3>
+            <div class="card-subtitle">Smart Petty-Cash &amp; Expense Manager</div>
+            <p class="card-desc">
+              کنترل دقیق تنخواه، پروژه‌ها، هزینه‌ها و بدهی‌ها؛ مناسب عموم مردم، مغازه‌ها، کارگاه‌ها و دفاتر کاری.
+            </p>
+            <ul class="card-checks">
+              <li><span class="chk">✔</span><span>مدیریت چندارزی بانک، صندوق، تنخواه و طرف‌حساب‌ها</span></li>
+              <li><span class="chk">✔</span><span>ثبت شارژ، هزینه، درآمد، انتقال وجه و دفتر معین حساب</span></li>
+              <li><span class="chk">✔</span><span>نمودارهای تحلیلی، چاپ رسید و قفل اثر انگشت در اندروید</span></li>
+            </ul>
+            <div class="card-actions">
+              <a href="mytankhah.html" class="btn-card-secondary">مشخصات کامل ←</a>
+              <a href="https://t.me/Amyxdev" target="_blank" rel="noopener noreferrer" class="btn-card-primary btn-card-free">دریافت نرم‌افزار</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ۴. ماشین‌حساب ویندوز -->
+        <article class="product-card">
+          <div class="card-media contain-mode" onclick="openLightbox('calculator-1.png')">
+            <img src="calculator-1.png" alt="ماشین‌حساب هوشمند ویندوز Amyx.dev">
+            <div class="card-badges">
+              <span class="pill-badge pill-blue">فقط نسخه ویندوز</span>
+              <span class="pill-badge pill-green">رایگان</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">ماشین‌حساب هوشمند ویندوز</h3>
+            <div class="card-subtitle">Smart Financial Windows Calculator</div>
+            <p class="card-desc">
+              ماشین‌حساب دقیق و سبک بر پایه قانون ریاضی BODMAS، همراه با کلید میانبر ویژه مبالغ مالی و سه تم رنگی.
+            </p>
+            <ul class="card-checks">
+              <li><span class="chk">✔</span><span>پردازش بدون خطای فرمول‌های طولانی با استاندارد BODMAS</span></li>
+              <li><span class="chk">✔</span><span>میانبر ویژه Ctrl+Space برای درج سریع سه‌صفر (000)</span></li>
+              <li><span class="chk">✔</span><span>۳ تم ظاهری روشن، تیره و سبز تیره + تاریخچه و راهنما</span></li>
+            </ul>
+            <div class="card-actions">
+              <button type="button" class="btn-card-secondary" onclick="openCalcModal()">مشخصات کامل ←</button>
+              <a href="https://t.me/Amyxdev" target="_blank" rel="noopener noreferrer" class="btn-card-primary btn-card-free">دریافت نرم‌افزار</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- چرا نرم‌افزارهای Amyx.dev -->
+    <section>
+      <div class="section-header">
+        <h2>چرا نرم‌افزارهای Amyx.dev انتخاب اول کاربران است؟</h2>
+        <p>ساخته‌شده برای استفاده واقعی عموم مردم و تمام کسب‌وکارها، بدون پیچیدگی‌های اضافه</p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-icon">🔒</div>
+          <h3>کاملاً آفلاین و امن روی سیستم شما</h3>
+          <p>تمام اطلاعات مشتریان، فاکتورها و حساب‌های شما فقط در حافظه سیستم خودتان نگهداری می‌شود و هیچ داده‌ای به سرور خارجی ارسال نمی‌گردد.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon">🎯</div>
+          <h3>ساده برای همه، بدون نیاز به دانش حسابداری</h3>
+          <p>محیط تمام فارسی، تقویم دوگانه شمسی و میلادی، میانبرهای سریع کیبورد، جستجوی هوشمند و گزارش‌های آماده Excel و PDF.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon">🤝</div>
+          <h3>پشتیبانی مستقیم و دریافت آسان از تلگرام</h3>
+          <p>ارتباط بی‌واسطه با سازنده نرم‌افزارها، دریافت راهنما و آپدیت‌های جدید از کانال تلگرام و آموزش‌های ویدیویی در یوتیوب.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- فوتر ۴ ستونه -->
+  <footer class="footer" id="footer-contact">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-head">
+          <img src="logo.png" alt="Amyx.dev" class="brand-logo" style="height: 42px;">
+        </div>
+        <p class="footer-desc">
+          توسعه نرم‌افزارهای کاربردی، حسابداری، فروشگاهی، اقامتی و مالی برای عموم مردم و تمام کسب‌وکارها روی ویندوز و اندروید.
+        </p>
+        <ul class="footer-trust">
+          <li><span style="color:#10b981;">✔</span><span>ذخیره‌سازی ۱۰۰٪ آفلاین و امن روی دستگاه شما</span></li>
+          <li><span style="color:#38bdf8;">✔</span><span>پشتیبانی مستقیم و ارائه آپدیت‌ها در تلگرام</span></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>نرم‌افزارها</h4>
+        <ul class="footer-links">
+          <li><a href="business.html">مدیریت کسب‌وکار (Business)</a></li>
+          <li><a href="hotel.html">مدیریت هتل و اقامتگاه</a></li>
+          <li><a href="mytankhah.html">مدیریت تنخواه (رایگان)</a></li>
+          <li><button type="button" onclick="openCalcModal()">ماشین‌حساب ویندوز (رایگان)</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>دسترسی سریع</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">صفحه اصلی</a></li>
+          <li><a href="#products">مشاهده محصولات</a></li>
+          <li><a href="https://amyxdev.github.io/privacy/">سیاست حریم خصوصی</a></li>
+          <li><a href="https://t.me/Amyxdev" target="_blank" rel="noopener noreferrer">سفارش و دریافت از تلگرام</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>پشتیبانی و ارتباط</h4>
+        <div class="footer-social-list">
+          <a href="https://t.me/Amyxdev" target="_blank" rel="noopener noreferrer" class="footer-social-btn">
+            <span>کانال تلگرام</span>
+            <span dir="ltr">@Amyxdev ✈️</span>
+          </a>
+          <a href="https://t.me/Amyx_Admin" target="_blank" rel="noopener noreferrer" class="footer-social-btn">
+            <span>ارتباط با ادمین</span>
+            <span dir="ltr">@Amyx_Admin 👤</span>
+          </a>
+          <a href="https://www.instagram.com/amyx.dev" target="_blank" rel="noopener noreferrer" class="footer-social-btn">
+            <span>اینستاگرام</span>
+            <span dir="ltr">amyx.dev 📸</span>
+          </a>
+          <a href="https://www.youtube.com/@Amyx_dev" target="_blank" rel="noopener noreferrer" class="footer-social-btn">
+            <span>کانال یوتیوب</span>
+            <span dir="ltr">@Amyx_dev ▶️</span>
+          </a>
+          <a href="mailto:Amyx.dev@gmail.com" class="footer-social-btn">
+            <span>ایمیل</span>
+            <span dir="ltr">Amyx.dev@gmail.com 📧</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2026 تمامی حقوق مادی و معنوی متعلق به <strong>Amyx.dev</strong> می‌باشد.</div>
+      <div class="footer-bottom-links">
+        <a href="https://amyxdev.github.io/privacy/">حریم خصوصی</a>
+        <a href="https://amyxdev.github.io" dir="ltr">https://amyxdev.github.io</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- پنجره پاپ‌آپ معرفی کامل ماشین‌حساب -->
+  <div class="modal-overlay" id="calcModal" onclick="if(event.target===this) closeCalcModal()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="pill-badge pill-green" style="margin-left: 6px;">رایگان</span>
+          <span class="pill-badge pill-blue">فقط نسخه ویندوز</span>
+          <h2 style="margin-top: 8px;">🧮 ماشین‌حساب هوشمند ویندوز Amyx.dev</h2>
+        </div>
+        <button type="button" class="modal-close" onclick="closeCalcModal()">✕</button>
+      </div>
+
+      <div class="calc-modal-images">
+        <div class="calc-modal-img-box" onclick="openLightbox('calculator-1.png')">
+          <img src="calculator-1.png" alt="تصویر اول ماشین‌حساب ویندوز">
+        </div>
+        <div class="calc-modal-img-box" onclick="openLightbox('calculator-2.png')">
+          <img src="calculator-2.png" alt="تصویر دوم ماشین‌حساب ویندوز">
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-box">
+          <h3>📐 موتور محاسباتی هوشمند (BODMAS)</h3>
+          <p>پردازش دقیق فرمول‌های طولانی و چندمرحله‌ای مطابق استاندارد ریاضی (ابتدا پرانتز، سپس ضرب و تقسیم و در نهایت جمع و تفریق) برای اطمینان از صفر بودن خطا در محاسبات مالی و درصدها.</p>
+        </div>
+        <div class="feature-box">
+          <h3>🎨 سه تم ظاهری مدرن و چشم‌نواز</h3>
+          <p>قابلیت تغییر سریع ظاهر ماشین‌حساب با آیکون پالت رنگ بین حالت تاریک، حالت روشن و تم سبز تیره برای کاربری راحت و جلوگیری از خستگی چشم.</p>
+        </div>
+        <div class="feature-box">
+          <h3>⌨️ پشتیبانی کامل از کلیدهای میانبر</h3>
+          <p>کار سریع و حرفه‌ای با کیبورد (حک‌شده روی دکمه‌ها) از جمله Shift+5 (درصد)، PgUp/Dn (پرانتز)، Delete و Shift+Delete (پاک کردن)، Back، F9 (تغییر علامت) و Enter (محاسبه).</p>
+        </div>
+        <div class="feature-box">
+          <h3>⚡ میانبر ویژه مالی (Ctrl+Space)</h3>
+          <p>درج سریع سه‌صفر (000) تنها با یک کلید ترکیبی؛ قابلیتی فوق‌العاده کاربردی برای افزایش سرعت در محاسبه مبالغ ریالی و تومانی.</p>
+        </div>
+        <div class="feature-box">
+          <h3>🕒 تاریخچه محاسبات و راهنمای داخلی</h3>
+          <p>دسترسی فوری به سوابق محاسبات انجام‌شده و راهنمای فارسی درون‌برنامه‌ای در یک رابط کاربری جمع‌وجور، سبک و همیشه در دسترس روی ویندوز.</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end;">
+        <button type="button" class="btn-card-secondary" onclick="closeCalcModal()">بستن</button>
+        <a href="https://t.me/Amyxdev" target="_blank" rel="noopener noreferrer" class="btn-card-primary btn-card-free" style="padding: 10px 22px;">✈️ دریافت نرم‌افزار از تلگرام</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- پنجره بزرگ‌نمایی عکس‌ها -->
+  <div class="modal-overlay" id="lightboxModal" onclick="closeLightbox()">
+    <img id="lightboxImg" class="lightbox-img" src="" alt="پیش‌نمایش">
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نرم‌افزار مدیریت هتل و اقامتگاه | Amyx.dev</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- نوار بالا -->
+  <header class="navbar">
+    <div class="nav-top">
+      <a href="index.html" class="brand-link">
+        <img src="logo.png" alt="Amyx.dev" class="brand-logo">
+        <span class="brand-divider"></span>
+        <span class="brand-tagline">نرم‌افزارهای کاربردی ویندوز و اندروید</span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-item">صفحه اصلی</a>
+        <a href="index.html#products" class="nav-item active">همه محصولات</a>
+        <a href="https://amyxdev.github.io/privacy/" class="nav-item">حریم خصوصی</a>
+        <a href="#footer-contact" class="nav-item">ارتباط با ما</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" type="button" aria-label="تغییر تم">
+          <span id="themeIcon">☀️</span>
+        </button>
+        <a href="https://t.me/Amyxdev" target="_blank" rel="noopener noreferrer" class="nav-tg-btn">
+          <span>✈️</span>
+          <span>کانال تلگرام</span>
+        </a>
+        <button class="hamburger-btn" id="hamburgerBtn" onclick="toggleMobileMenu()" type="button" aria-label="منو">☰</button>
+      </div>
+    </div>
+
+    <div class="nav-subbar">
+      <div class="nav-subbar-inner">
+        <a href="business.html" class="sub-pill">📊 مدیریت کسب‌وکار Business</a>
+        <a href="hotel.html" class="sub-pill active">🏨 مدیریت هتل و اقامتگاه</a>
+        <a href="mytankhah.html" class="sub-pill">💼 مدیریت تنخواه</a>
+        <button type="button" class="sub-pill" onclick="openCalcModal()">🧮 ماشین‌حساب ویندوز</button>
+        <a href="https://t.me/Amyx_Admin" target="_blank" rel="noopener noreferrer" class="sub-pill">👤 پشتیبانی مستقیم</a>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-group">
+        <div class="mobile-drawer-title">نرم‌افزارها و خدمات</div>
+        <a href="business.html" class="mobile-drawer-link" onclick="closeMobileMenu()"><span>📊 مدیریت کسب‌وکار Business</span><span>←</span></a>
+        <a href="hotel.html" class="mobile-drawer-link" onclick="closeMobileMenu()"><span>🏨 مدیریت هتل و اقامتگاه</span><span>←</span></a>
+        <a href="mytankhah.html" class="mobile-drawer-link" onclick="closeMobileMenu()"><span>💼 مدیریت تنخواه (رایگان)</span><span>←</span></a>
+        <button type="button" class="mobile-drawer-link" onclick="openCalcModal()"><span>🧮 ماشین‌حساب ویندوز (رایگان)</span><span>←</span></button>
+
+        <div class="mobile-drawer-title">دسترسی سریع</div>
+        <a href="index.html" class="mobile-drawer-link" onclick="closeMobileMenu()"><span>🏠 صفحه اصلی</span><span>←</span></a>
+        <a href="index.html#products" class="mobile-drawer-link" onclick="closeMobileMenu()"><span>📦 مشاهده محصولات</span><span>←</span></a>
+        <a href="https://amyxdev.github.io/privacy/" class="mobile-drawer-link" onclick="closeMobileMenu()"><span>🛡️ سیاست حریم خصوصی</span><span>←</span></a>
+        <a href="https://t.me/Amyx_Admin" target="_blank" rel="noopener noreferrer" class="mobile-drawer-link" onclick="closeMobileMenu()"><span>👤 پشتیبانی مستقیم (@Amyx_Admin)</span><span>←</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="index.html">صفحه اصلی</a>
+      <span>/</span>
+      <a href="index.html#products">محصولات</a>
+      <span>/</span>
+      <span>مدیریت هتل و اقامتگاه</span>
+    </div>
+
+    <!-- معرفی و گالری ۳ عکسی -->
+    <section class="detail-hero">
+      <div>
+        <div class="gallery-main" onclick="openLightbox(document.getElementById('mainGalleryImg').src)">
+          <img id="mainGalleryImg" src="hotel-1.png" alt="نرم‌افزار مدیریت هتل و اقامتگاه">
+        </div>
+        <div class="gallery-thumbs">
+          <div class="gallery-thumb active" onclick="switchGallery(this, 'hotel-1.png')">
+            <img src="hotel-1.png" alt="داشبورد و نقشه اتاق‌ها">
+          </div>
+          <div class="gallery-thumb" onclick="switchGallery(this, 'hotel-2.png')">
+            <img src="hotel-2.png" alt="پرونده کامل مسافر">
+          </div>
+          <div class="gallery-thumb" onclick="switchGallery(this, 'hotel-3.png')">
+            <img src="hotel-3.png" alt="تنظیمات کلی هتل">
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-info">
+        <span class="pill-badge pill-blue">نسخه ویندوز</span>
+        <span class="pill-badge pill-amber" style="margin-right: 6px;">Smart Hotel &amp; Residence</span>
+        <h1>نرم‌افزار مدیریت هتل و اقامتگاه</h1>
+        <div class="detail-tagline">از نقشه زنده اتاق‌ها و پذیرش حضوری تا رزرواسیون و پیامک CRM؛ مدیریت یکپارچه اقامتگاه شما</div>
+        <p class="detail-summary">
+          یک نرم‌افزار کامل، روان و تمام فارسی برای هتل‌ها، هتل‌آپارتمان‌ها، مهمانسراها، سوئیت‌ها و اقامتگاه‌های بوم‌گردی. تمام کارهای روزمره پذیرش، ثبت همراهان، کنترل نظافت و تعمیرات اتاق‌ها، شارژ مینی‌بار، خزانه‌داری چندارزی و ارتباط پیامکی با مهمانان را بدون نیاز به اینترنت و با دقت بالا انجام دهید.
+        </p>
+
+        <div class="detail-cta-row">
+          <a href="https://t.me/Amyxdev" target="_blank" rel="noopener noreferrer" class="btn-glow">✈️ سفارش محصول</a>
+          <a href="https://t.me/Amyx_Admin" target="_blank" rel="noopener noreferrer" class="btn-glass">👤 گفتگو با ادمین</a>
+          <a href="index.html#products" class="btn-glass">← بازگشت به محصولات</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ۱۴ قابلیت کامل -->
+    <section>
+      <div class="section-header">
+        <h2>تمام امکانات نرم‌افزار مدیریت هتل و اقامتگاه</h2>
+        <p>پوشش کامل نیازهای پذیرش، رزرواسیون، خدمات و امور مالی اقامتگاه‌ها در ۱۴ ماژول</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-box">
+          <h3>🗺️ ۱. داشبورد و نقشه زنده اتاق‌ها</h3>
+          <p>نمای لحظه‌ای از اتاق‌های خالی، پر، نیاز به نظافت و در حال تعمیر روی نقشه رنگی طبقات، نمایش ورودی و خروجی امروز، دکمه‌های سریع پذیرش/رزرو/خدمات، تقویم دوگانه شمسی/میلادی و یادآورهای روزانه.</p>
+        </div>
+        <div class="feature-box">
+          <h3>🛎️ ۲. پذیرش حضوری (Walk-in)</h3>
+          <p>ثبت مهمان، اتاق و دریافت وجه در یک فرم ۴مرحله‌ای یکپارچه همراه با جستجوی هوشمند کیبوردی، امکان اختصاص هم‌زمان چند اتاق به یک مهمان، ثبت قانونی همراهان (برای اداره اماکن) و محاسبه خودکار مبلغ و مانده.</p>
+        </div>
+        <div class="feature-box">
+          <h3>🛏️ ۳. مدیریت اتاق‌ها و طبقات</h3>
+          <p>تعریف اتاق‌ها بر اساس شماره، طبقه، نوع (یک‌تخته، دوتخته، سوئیت و…) و نرخ هر شب، با تغییر سریع وضعیت اتاق بین خالی، پر، نیاز به نظافت و در حال تعمیر.</p>
+        </div>
+        <div class="feature-box">
+          <h3>📅 ۴. مدیریت رزرواسیون (RV)</h3>
+          <p>ثبت رزرو با نمایش خودکار تعداد اتاق‌های آزاد در بازه تاریخ انتخابی، دریافت بیعانه با نمایش موجودی زنده صندوق/بانک، پیگیری وضعیت (در انتظار، پذیرش‌شده، لغوشده) و تبدیل رزرو به پذیرش تنها با یک کلیک.</p>
+        </div>
+        <div class="feature-box">
+          <h3>🍽️ ۵. خدمات و مینی‌بار</h3>
+          <p>انتخاب مهمان مقیم و شارژ فوری هزینه رستوران، مینی‌بار، خسارت یا سایر خدمات مستقیم روی حساب اتاق (به واحد پول پرونده) همراه با فهرست آخرین خدمات ثبت‌شده.</p>
+        </div>
+        <div class="feature-box">
+          <h3>🗂️ ۶. بایگانی مسافران و لیست سیاه</h3>
+          <p>مدیریت کامل اطلاعات مهمان‌ها، جستجوی سریع، علامت‌گذاری مهمانان عادی یا لیست سیاه با هشدار رنگی و جلوگیری خودکار از حذف مهمانانی که سابقه رزرو یا اقامت دارند.</p>
+        </div>
+        <div class="feature-box">
+          <h3>🖨️ ۷. پرونده کامل مسافر و چاپ</h3>
+          <p>مشاهده یکجای صورتحساب (اقامت + خدمات)، مجموع پرداخت‌ها، مانده نهایی، تاریخچه اقامت‌ها (ST)، لیست همراهان ثبت‌شده و امکان پرینت مرتب کل پرونده مسافر.</p>
+        </div>
+        <div class="feature-box">
+          <h3>💬 ۸. پیامک هوشمند CRM</h3>
+          <p>ارسال ۴مرحله‌ای پیامک به ساکنان فعلی، رزروهای امروز یا فردا، کل مهمان‌ها یا بازه تاریخ دلخواه با قالب آماده، متغیرهای خودکار (نام، اتاق، تاریخ ورود و خروج، مبلغ و…)، پیش‌نمایش قبل از ارسال و تاریخچه کامل.</p>
+        </div>
+        <div class="feature-box">
+          <h3>🏦 ۹. عملیات مالی و خزانه‌داری چندارزی</h3>
+          <p>مدیریت صندوق‌ها و بانک‌ها، ثبت هزینه، دریافت متفرقه، برگشت تسویه و انتقال بین حساب‌ها با نمایش موجودی زنده حساب‌ها و خلاصه دریافت‌ها، برگشت‌ها و هزینه‌های بازه به تفکیک ارز.</p>
+        </div>
+        <div class="feature-box">
+          <h3>📊 ۱۰. مرکز ۱۳ گزارش تخصصی</h3>
+          <p>دسترسی به گزارش‌های اقامت، رزرو، خدمات، عملکرد اتاق، هزینه‌ها، درآمد متفرقه، گردش حساب، پرداخت‌ها، مالیات، سود و زیان، پیامک‌ها، پروفایل مهمان و لیست سیاه همراه با جزئیات هر سند و خروجی Excel و PDF.</p>
+        </div>
+        <div class="feature-box">
+          <h3>🔐 ۱۱. مدیریت کاربران و سطوح دسترسی</h3>
+          <p>تعریف مدیر (فول‌اکسس) و کاربر عادی، تعیین دسترسی مجزا به بخش‌های محافظت‌شده، حفظ دسترسی آزاد به بخش‌های روزمره و تولید ۸ کد بازیابی برای فراموشی رمز مدیر.</p>
+        </div>
+        <div class="feature-box">
+          <h3>☁️ ۱۲. پشتیبان‌گیری خودکار و اطلاعات هتل</h3>
+          <p>تهیه و بازیابی آسان نسخه پشتیبان همراه با بکاپ‌گیری خودکار روزانه، ثبت مشخصات هتل و ستاره‌ها و تنظیم مالیات جداگانه اتاق و خدمات (قفل‌شده روی سند پذیرش تا تغییرات آینده صورتحساب‌های قبلی را خراب نکند).</p>
+        </div>
+        <div class="feature-box">
+          <h3>💱 ۱۳. مدیریت چندارزی و شخصی‌سازی</h3>
+          <p>پشتیبانی از چند ارز با تعیین ارز پیش‌فرض ستاره‌دار (ثبت دقیق بدون تبدیل نرخی)، تعریف دسته‌بندی‌های مالی با قابلیت حذف نرم (حفظ سوابق قبلی) و تعریف انواع خدمات با قیمت پیش‌فرض.</p>
+        </div>
+        <div class="feature-box">
+          <h3>⚙️ ۱۴. پیکربندی پیامک و تجربه کاربری</h3>
+          <p>اتصال ساده به سرویس‌دهنده پیامک (مثل کاوه‌نگار) با وب‌سرویس اختصاصی، جابه‌جایی سریع بین حالت روشن و تاریک و منوی کناری جمع‌شونده برای فضای کاری بیشتر.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- فوتر ۴ ستونه -->
+  <footer class="footer" id="footer-contact">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-head">
+          <img src="logo.png" alt="Amyx.dev" class="brand-logo" style="height: 42px;">
+        </div>
+        <p class="footer-desc">
+          توسعه نرم‌افزارهای کاربردی، حسابداری، فروشگاهی، اقامتی و مالی برای عموم مردم و تمام کسب‌وکارها روی ویندوز و اندروید.
+        </p>
+        <ul class="footer-trust">
+          <li><span style="color:#10b981;">✔</span><span>ذخیره‌سازی ۱۰۰٪ آفلاین و امن روی دستگاه شما</span></li>
+          <li><span style="color:#38bdf8;">✔</span><span>پشتیبانی مستقیم و ارائه آپدیت‌ها در تلگرام</span></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>نرم‌افزارها</h4>
+        <ul class="footer-links">
+          <li><a href="business.html">مدیریت کسب‌وکار (Business)</a></li>
+          <li><a href="hotel.html">مدیریت هتل و اقامتگاه</a></li>
+          <li><a href="mytankhah.html">مدیریت تنخواه (رایگان)</a></li>
+          <li><button type="button" onclick="openCalcModal()">ماشین‌حساب ویندوز (رایگان)</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>دسترسی سریع</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">صفحه اصلی</a></li>
+          <li><a href="index.html#products">مشاهده محصولات</a></li>
+          <li><a href="https://amyxdev.github.io/privacy/">سیاست حریم خصوصی</a></li>
+          <li><a href="https://t.me/Amyxdev" target="_blank" rel="noopener noreferrer">سفارش و دریافت از تلگرام</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>پشتیبانی و ارتباط</h4>
+        <div class="footer-social-list">
+          <a href="https://t.me/Amyxdev" target="_blank" rel="noopener noreferrer" class="footer-social-btn">
+            <span>کانال تلگرام</span>
+            <span dir="ltr">@Amyxdev ✈️</span>
+          </a>
+          <a href="https://t.me/Amyx_Admin" target="_blank" rel="noopener noreferrer" class="footer-social-btn">
+            <span>ارتباط با ادمین</span>
+            <span dir="ltr">@Amyx_Admin 👤</span>
+          </a>
+          <a href="https://www.instagram.com/amyx.dev" target="_blank" rel="noopener noreferrer" class="footer-social-btn">
+            <span>اینستاگرام</span>
+            <span dir="ltr">amyx.dev 📸</span>
+          </a>
+          <a href="https://www.youtube.com/@Amyx_dev" target="_blank" rel="noopener noreferrer" class="footer-social-btn">
+            <span>کانال یوتیوب</span>
+            <span dir="ltr">@Amyx_dev ▶️</span>
+          </a>
+          <a href="mailto:Amyx.dev@gmail.com" class="footer-social-btn">
+            <span>ایمیل</span>
+            <span dir="ltr">Amyx.dev@gmail.com 📧</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2026 تمامی حقوق مادی و معنوی متعلق به <strong>Amyx.dev</strong> می‌باشد.</div>
+      <div class="footer-bottom-links">
+        <a href="https://amyxdev.github.io/privacy/">حریم خصوصی</a>
+        <a href="https://amyxdev.github.io" dir="ltr">https://amyxdev.github.io</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- مودال ماشین‌حساب -->
+  <div class="modal-overlay" id="calcModal" onclick="if(event.target===this) closeCalcModal()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="pill-badge pill-green" style="margin-left: 6px;">رایگان</span>
+          <span class="pill-badge pill-blue">فقط نسخه ویندوز</span>
+          <h2 style="margin-top: 8px;">🧮 ماشین‌حساب هوشمند ویندوز Amyx.dev</h2>
+        </div>
+        <button type="button" class="modal-close" onclick="closeCalcModal()">✕</button>
+      </div>
+      <div class="calc-modal-images">
+        <div class="calc-modal-img-box" onclick="openLightbox('calculator-1.png')"><img src="calculator-1.png" alt="ماشین‌حساب ۱"></div>
+        <div class="calc-modal-img-box" onclick="openLightbox('calculator-2.png')"><img src="calculator-2.png" alt="ماشین‌حساب ۲"></div>
+      </div>
+      <div class="features-grid">
+        <div class="feature-box"><h3>📐 موتور محاسباتی هوشمند (BODMAS)</h3><p>پردازش دقیق فرمول‌های طولانی و چندمرحله‌ای مطابق استاندارد ریاضی برای اطمینان از صفر بودن خطا در محاسبات مالی و درصدها.</p></div>
+        <div class="feature-box"><h3>🎨 سه تم ظاهری مدرن و چشم‌نواز</h3><p>قابلیت تغییر سریع ظاهر ماشین‌حساب بین حالت تاریک، حالت روشن و تم سبز تیره برای جلوگیری از خستگی چشم.</p></div>
+        <div class="feature-box"><h3>⌨️ پشتیبانی کامل از کلیدهای میانبر</h3><p>شامل Shift+5 (درصد)، PgUp/Dn (پرانتز)، Delete و Shift+Delete (پاک کردن)، Back، F9 (تغییر علامت) و Enter.</p></div>
+        <div class="feature-box"><h3>⚡ میانبر ویژه مالی (Ctrl+Space)</h3><p>درج سریع سه‌صفر (000) تنها با یک کلید ترکیبی برای افزایش سرعت در محاسبه مبالغ ریالی و تومانی.</p></div>
+        <div class="feature-box"><h3>🕒 تاریخچه محاسبات و راهنمای داخلی</h3><p>دسترسی فوری به سوابق محاسبات انجام‌شده و راهنمای فارسی درون‌برنامه‌ای در یک رابط کاربری سبک.</p></div>
+      </div>
+      <div style="margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end;">
+        <button type="button" class="btn-card-secondary" onclick="closeCalcModal()">بستن</button>
+        <a href="https://t.me/Amyxdev" target="_blank" rel="noopener noreferrer" class="btn-card-primary btn-card-free" style="padding: 10px 22px;">✈️ دریافت نرم‌افزار از تلگرام</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال بزرگ‌نمایی عکس -->
+  <div class="modal-overlay" id="lightboxModal" onclick="closeLightbox()">
+    <img id="lightboxImg" class="lightbox-img" src="" alt="پیش‌نمایش">
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
