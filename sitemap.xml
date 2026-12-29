@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <url>
+    <loc>https://amyxdev.github.io/</loc>
+    <image:image>
+      <image:loc>https://amyxdev.github.io/logo.png</image:loc>
+      <image:title>لوگوی Amyx.dev</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://amyxdev.github.io/calculator-1.png</image:loc>
+      <image:title>ماشین حساب هوشمند ویندوز Amyx.dev</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://amyxdev.github.io/calculator-2.png</image:loc>
+      <image:title>محیط ماشین حساب ویندوز Amyx.dev</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://amyxdev.github.io/business.html</loc>
+    <image:image>
+      <image:loc>https://amyxdev.github.io/business-1.png</image:loc>
+      <image:title>نرم افزار مدیریت کسب و کار Business</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://amyxdev.github.io/business-2.png</image:loc>
+      <image:title>امکانات نرم افزار فروشگاهی و حسابداری Business</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://amyxdev.github.io/business-3.png</image:loc>
+      <image:title>گزارش های نرم افزار مدیریت کسب و کار Business</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://amyxdev.github.io/hotel.html</loc>
+    <image:image>
+      <image:loc>https://amyxdev.github.io/hotel-1.png</image:loc>
+      <image:title>نرم افزار مدیریت هتل و اقامتگاه Amyx.dev</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://amyxdev.github.io/hotel-2.png</image:loc>
+      <image:title>پرونده مسافر در نرم افزار مدیریت هتل</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://amyxdev.github.io/hotel-3.png</image:loc>
+      <image:title>تنظیمات نرم افزار مدیریت هتل و اقامتگاه</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://amyxdev.github.io/mytankhah.html</loc>
+    <image:image>
+      <image:loc>https://amyxdev.github.io/mytankhah-1.png</image:loc>
+      <image:title>نرم افزار رایگان مدیریت تنخواه MyTankhah</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://amyxdev.github.io/mytankhah-2.png</image:loc>
+      <image:title>محیط نرم افزار مدیریت تنخواه و هزینه ها</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://amyxdev.github.io/mytankhah-3.png</image:loc>
+      <image:title>گزارش ها و دفتر معین نرم افزار مدیریت تنخواه</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://amyxdev.github.io/privacy/</loc>
+  </url>
+
+</urlset>
